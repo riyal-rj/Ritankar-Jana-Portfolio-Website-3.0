@@ -146,7 +146,7 @@ export function About() {
         </div>
 
         {/* Two domains */}
-        <div className="mt-16 grid grid-cols-1 gap-4 md:grid-cols-2">
+        <div className="mt-12 grid grid-cols-1 gap-4 md:grid-cols-2">
           {DOMAINS.map((d, i) => (
             <Reveal key={d.key} delay={i * 0.08}>
               <article className="card card-hover h-full p-6 md:p-8">

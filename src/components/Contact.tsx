@@ -32,7 +32,7 @@ export function Contact() {
     <section id="contact" className="section scroll-mt-16 overflow-hidden">
       <div className="editorial relative">
         <SectionHeading
-          index="09"
+          index="08"
           eyebrow="Contact"
           title={
             <>

@@ -22,6 +22,18 @@ interface Item {
 
 const ITEMS: Item[] = [
   {
+    kind: "Backend / Distributed",
+    title: "Whispr — Real-time Chat, Microservice-native",
+    org: "Self-initiated · Node.js · RabbitMQ · Redis",
+    when: "2025",
+    detail:
+      "A chat platform built on Node.js microservices with RabbitMQ for async messaging, Redis for presence and caching, Mongo for persistence, and an AWS-friendly deploy story.",
+    highlight: "Microservices · RabbitMQ · Redis · MongoDB · AWS",
+    url: "https://github.com/riyal-rj/whisper",
+    logo: logoWhisper,
+    fallback: "WSP",
+  },
+  {
     kind: "AI / Full-Stack",
     title: "Email Generator — AI Replies for Gmail",
     org: "Self-initiated · Spring Boot · Gemini · React",
@@ -129,7 +141,7 @@ export function OtherExperiences() {
     <section id="other" className="section scroll-mt-16 border-t border-border bg-canvas-warm">
       <div className="editorial">
         <SectionHeading
-          index="08"
+          index="07"
           eyebrow="Other Experiences"
           title={
             <>

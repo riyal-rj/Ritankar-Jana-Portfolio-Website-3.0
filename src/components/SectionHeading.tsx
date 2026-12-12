@@ -20,18 +20,18 @@ export function SectionHeading({
 }: SectionHeadingProps) {
   return (
     <Reveal>
-      <div className="mb-12 flex flex-wrap items-end justify-between gap-6 md:mb-16">
-        <div className="max-w-2xl">
+      <div className="mb-8 flex flex-wrap items-end justify-between gap-6 md:mb-9">
+        <div className="max-w-3xl">
           <p className="eyebrow flex items-center gap-3">
             <span className="text-accent">{index}</span>
             <span aria-hidden className="h-px w-8 bg-border" />
             {eyebrow}
           </p>
-          <h2 className="mt-5 text-4xl font-semibold leading-[1.05] tracking-[-0.035em] text-foreground sm:text-5xl">
+          <h2 className="mt-4 text-4xl font-semibold leading-[1.05] tracking-[-0.035em] text-foreground sm:text-5xl">
             {title}
           </h2>
           {description && (
-            <p className="mt-5 text-base leading-relaxed text-ink-soft md:text-lg">{description}</p>
+            <p className="mt-4 text-base leading-relaxed text-ink-soft md:text-lg">{description}</p>
           )}
         </div>
         {action}

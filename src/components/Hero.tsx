@@ -1,12 +1,6 @@
 import { ArrowRight, ArrowUpRight, MapPin } from "lucide-react";
 import profile from "@/assets/profile.webp";
-
-const PROOF = [
-  { value: "~98%", label: "BA effort cut", context: "Euroclear · SWIFT → SRS agent" },
-  { value: "~95%", label: "COBOL dev time cut", context: "AG Insurance · code-gen agent" },
-  { value: "72→90%", label: "RAG groundedness", context: "Enterprise RAG · 5s p95" },
-  { value: "6", label: "Global regions shipped", context: "Sotheby's · DocuSign CLM" },
-];
+import { brandStyle } from "@/lib/brands";
 
 /** Clients worked with directly, grouped by the employer I served them through. */
 const CLIENTS_BY_EMPLOYER = [
@@ -63,7 +57,7 @@ function Portrait() {
 
 export function Hero() {
   return (
-    <section className="relative overflow-hidden pt-28 md:pt-36">
+    <section className="relative overflow-hidden pt-24 md:pt-32">
       <div className="editorial relative">
         <div className="grid grid-cols-1 items-center gap-14 lg:grid-cols-12 lg:gap-12">
           {/* Headline */}
@@ -122,26 +116,8 @@ export function Hero() {
           </div>
         </div>
 
-        {/* Proof metrics */}
-        <dl
-          className="fade-up [animation-delay:450ms] mt-20 grid grid-cols-2 overflow-hidden rounded-2xl border border-border bg-border md:grid-cols-4"
-          style={{ gap: "1px" }}
-        >
-          {PROOF.map((p) => (
-            <div key={p.label} className="bg-background p-5 md:p-6">
-              <dd className="text-3xl font-semibold tracking-[-0.04em] text-foreground md:text-4xl">
-                {p.value}
-              </dd>
-              <dt className="mt-2 text-sm text-foreground/90">{p.label}</dt>
-              <p className="mt-1 font-mono text-[10.5px] uppercase tracking-[0.1em] text-ink-faint">
-                {p.context}
-              </p>
-            </div>
-          ))}
-        </dl>
-
         {/* Clients, grouped by employer */}
-        <div className="mt-12 border-t border-border py-10">
+        <div className="fade-up [animation-delay:450ms] mt-12 border-t border-border pt-8 md:mt-14">
           <p className="eyebrow">Clients I've worked with directly</p>
           <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-[2fr_1fr]">
             {CLIENTS_BY_EMPLOYER.map((g) => (
@@ -164,10 +140,12 @@ export function Hero() {
                         href={c.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="group inline-flex items-center gap-1 text-xl font-semibold tracking-[-0.02em] text-foreground/80 transition-colors hover:text-foreground"
+                        style={brandStyle(c.url)}
+                        className="brand-card group -mx-2 inline-flex items-center gap-2 rounded-lg border border-transparent px-2 py-1 text-xl font-semibold tracking-[-0.02em] text-foreground/80"
                       >
-                        {c.name}
-                        <ArrowUpRight className="h-4 w-4 text-ink-faint transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent" />
+                        <span className="brand-dot h-2 w-2 shrink-0 rounded-full" aria-hidden />
+                        <span className="brand-text transition-colors">{c.name}</span>
+                        <ArrowUpRight className="brand-text h-4 w-4 text-ink-faint transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                       </a>
                     </li>
                   ))}

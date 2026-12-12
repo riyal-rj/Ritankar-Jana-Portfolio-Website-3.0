@@ -5,6 +5,7 @@ import { MapPin, Calendar, ArrowUpRight } from "lucide-react";
 import logoCloudKaptan from "@/assets/logos/cloudkaptan.png";
 import logoIndependent from "@/assets/logos/independent.png";
 import logoTCS from "@/assets/logos/tcs.png";
+import { brandStyle } from "@/lib/brands";
 
 interface Client {
   name: string;
@@ -266,10 +267,15 @@ export function Experience() {
                               href={c.url}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="group/client flex h-full items-center justify-between gap-3 rounded-xl border border-border bg-canvas-warm px-4 py-3 transition-colors duration-300 hover:border-accent/50"
+                              style={brandStyle(c.url)}
+                              className="brand-card group/client flex h-full items-center justify-between gap-3 rounded-xl border border-border bg-canvas-warm px-4 py-3"
                             >
                               <span className="min-w-0">
-                                <span className="block text-[15px] font-semibold tracking-tight text-foreground">
+                                <span className="brand-text flex items-center gap-2 text-[15px] font-semibold tracking-tight text-foreground transition-colors">
+                                  <span
+                                    className="brand-dot h-1.5 w-1.5 shrink-0 rounded-full"
+                                    aria-hidden
+                                  />
                                   {c.name}
                                 </span>
                                 <span className="mt-0.5 block font-mono text-[10px] uppercase tracking-[0.08em] text-ink-faint">
@@ -278,7 +284,7 @@ export function Experience() {
                               </span>
                               <ArrowUpRight
                                 aria-hidden
-                                className="h-4 w-4 shrink-0 text-ink-faint transition-all duration-300 group-hover/client:-translate-y-0.5 group-hover/client:translate-x-0.5 group-hover/client:text-accent"
+                                className="brand-text h-4 w-4 shrink-0 text-ink-faint transition-all duration-300 group-hover/client:-translate-y-0.5 group-hover/client:translate-x-0.5"
                               />
                               <span className="sr-only">(opens official website in a new tab)</span>
                             </a>
@@ -309,7 +315,8 @@ export function Experience() {
                                   href={a.url}
                                   target="_blank"
                                   rel="noopener noreferrer"
-                                  className="font-medium text-foreground underline decoration-accent/40 underline-offset-[3px] transition-colors hover:text-accent hover:decoration-accent"
+                                  style={brandStyle(a.url)}
+                                  className="brand-underline font-medium text-foreground"
                                 >
                                   {a.label}
                                 </a>

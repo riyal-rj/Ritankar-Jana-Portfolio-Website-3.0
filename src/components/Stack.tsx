@@ -6,55 +6,92 @@ interface Group {
   items: { name: string; note: string; level: "core" | "working" | "exploring" }[];
 }
 
+// Grouped from what each role actually used — notes say where it was applied
 const GROUPS: Group[] = [
   {
-    label: "Languages",
+    label: "Agentic AI & LLMs",
     items: [
-      { name: "Java", note: "Core & Advanced, OOP, Large-scale systems", level: "core" },
-      { name: "JavaScript / TS", note: "ES6+, Async, Type-safe development", level: "core" },
-      { name: "Python", note: "Scripting, Web APIs, AI/ML Pipelines", level: "working" },
-      { name: "C#", note: "Workflow expressions, Document generation", level: "working" },
+      { name: "LangGraph", note: "Multi-agent orchestration · TCS", level: "core" },
+      {
+        name: "GitHub Copilot custom agents",
+        note: "BRD → Gherkin BDD agents · Euroclear",
+        level: "core",
+      },
+      {
+        name: "Azure AI Agent Builder",
+        note: "Pega → Java multi-agent design · ING Belgium",
+        level: "working",
+      },
+      { name: "Human-in-the-loop", note: "Plan approval gates for agent output", level: "core" },
+      { name: "NLP / ML", note: "FinBERT, Transformers, PyTorch, YOLOv8", level: "working" },
     ],
   },
   {
-    label: "Backend & Web",
+    label: "RAG & Retrieval",
     items: [
-      { name: "Node.js / Express", note: "Scalable APIs, Microservices", level: "core" },
-      { name: "Spring Boot", note: "Enterprise Java, Security, JPA", level: "working" },
-      { name: "React / Next.js", note: "Component-based UI, SSR, Hooks", level: "core" },
-      { name: "FastAPI", note: "Asynchronous Python APIs", level: "working" },
+      { name: "Qdrant", note: "Vector search for enterprise RAG", level: "core" },
+      {
+        name: "Hybrid retrieval & reranking",
+        note: "72→90% groundedness, 5s p95",
+        level: "core",
+      },
+      { name: "Corrective / Self-RAG", note: "Answer grading and re-retrieval", level: "working" },
+      { name: "SQL routing", note: "Structured queries alongside documents", level: "working" },
+    ],
+  },
+  {
+    label: "Backend & APIs",
+    items: [
+      { name: "FastAPI", note: "Async Python services · TCS, Soefia", level: "core" },
+      { name: "Node.js / Express", note: "Scalable APIs, microservices", level: "core" },
+      { name: "Spring Boot", note: "Enterprise Java, security, JPA", level: "working" },
+      { name: "REST & gRPC", note: "Service contracts, message brokers", level: "core" },
+      { name: "React / Next.js", note: "Internal tools and client demos", level: "working" },
+    ],
+  },
+  {
+    label: "Languages",
+    items: [
+      { name: "Python", note: "Agents, RAG pipelines, APIs", level: "core" },
+      { name: "Java", note: "OOP, large-scale systems, legacy targets", level: "core" },
+      { name: "JavaScript / TypeScript", note: "ES6+, async, type-safe apps", level: "core" },
+      { name: "C#", note: "CLM workflow expressions · Sotheby's", level: "working" },
+      { name: "Apex", note: "Salesforce backend, bulkified triggers", level: "working" },
+    ],
+  },
+  {
+    label: "Cloud & Infrastructure",
+    items: [
+      {
+        name: "Azure",
+        note: "OpenAI, AI Search, Video Indexer, Container Apps",
+        level: "core",
+      },
+      { name: "AWS", note: "ECS, S3, Amplify, Secrets Manager · Soefia", level: "working" },
+      { name: "Docker", note: "Containerised services, multi-stage builds", level: "working" },
+      { name: "Observability", note: "CloudWatch, production triage", level: "working" },
+      { name: "Git / GitHub", note: "CI/CD, versioned workflows", level: "core" },
+    ],
+  },
+  {
+    label: "Data",
+    items: [
+      { name: "PostgreSQL / MySQL", note: "Relational modelling, joins, CTEs", level: "core" },
+      { name: "MongoDB", note: "Schema design, aggregation", level: "core" },
+      { name: "Redis", note: "Caching, real-time presence", level: "exploring" },
     ],
   },
   {
     label: "Enterprise & CLM",
     items: [
-      { name: "Salesforce CRM", note: "Admin, Dev", level: "exploring" },
-      { name: "DocuSign CLM", note: "Workflow architecture, Global rollout", level: "working" },
+      { name: "DocuSign CLM", note: "Global workflows, 6 regions · Sotheby's", level: "core" },
       {
-        name: "Business Automation",
-        note: "Flows, Triggers, Process optimization",
-        level: "exploring",
+        name: "eForms & routing",
+        note: "Conditional routing, approval chains",
+        level: "core",
       },
-      { name: "Apex", note: "Salesforce backend, Triggers, Bulkified logic", level: "exploring" },
-      { name: "LWC", note: "Lightning Web Components, SF Customization", level: "exploring" },
-    ],
-  },
-  {
-    label: "Data & Infrastructure",
-    items: [
-      { name: "MongoDB", note: "NoSQL, Schema design, Aggregation", level: "core" },
-      { name: "MySQL / PostgreSQL", note: "Relational modeling, Joins, CTEs", level: "core" },
-      { name: "Redis", note: "Caching, Real-time data, Presence", level: "exploring" },
-      { name: "Docker", note: "Containerization, Multi-stage builds", level: "exploring" },
-      { name: "Git / GitHub", note: "CI/CD, Version control, Workflows", level: "core" },
-    ],
-  },
-  {
-    label: "AI / Machine Learning",
-    items: [
-      { name: "Computer Vision", note: "YOLOv8, Object detection", level: "working" },
-      { name: "NLP / LLMs", note: "FinBERT, Transformers, Prompting", level: "working" },
-      { name: "PyTorch / Sklearn", note: "Model training, Data analysis", level: "working" },
+      { name: "Ironclad CLM", note: "Contract lifecycle design", level: "working" },
+      { name: "Salesforce", note: "SOQL/SOSL, Visualforce, Flows, triggers", level: "working" },
     ],
   },
 ];
@@ -70,7 +107,7 @@ export function Stack() {
     <section id="stack" className="section scroll-mt-16 border-y border-border bg-canvas-warm">
       <div className="editorial">
         <SectionHeading
-          index="06"
+          index="05"
           eyebrow="The Stack"
           title={
             <>

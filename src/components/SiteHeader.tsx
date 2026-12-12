@@ -7,7 +7,7 @@ const NAV = [
   { label: "About", href: "#about" },
   { label: "Experience", href: "#experience" },
   { label: "Recommendations", href: "#recommendations" },
-  { label: "Work", href: "#work" },
+  { label: "Side quests", href: "#other" },
   { label: "Stack", href: "#stack" },
   { label: "Education", href: "#education" },
   { label: "Contact", href: "#contact" },
@@ -16,11 +16,11 @@ const NAV = [
 type Theme = "dark" | "light";
 
 function readTheme(): Theme {
-  return document.documentElement.dataset.theme === "dark" ? "dark" : "light";
+  return document.documentElement.dataset.theme === "light" ? "light" : "dark";
 }
 
 function ThemeToggle() {
-  const [theme, setTheme] = useState<Theme>("light");
+  const [theme, setTheme] = useState<Theme>("dark");
 
   useEffect(() => setTheme(readTheme()), []);
 

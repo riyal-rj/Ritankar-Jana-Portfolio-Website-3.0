@@ -52,7 +52,7 @@ export function Education() {
     <section id="education" className="section scroll-mt-16">
       <div className="editorial">
         <SectionHeading
-          index="07"
+          index="06"
           eyebrow="Education"
           title={
             <>
