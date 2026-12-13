@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from "react";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { EDUCATION, LINKS } from "@/lib/content";
+import { ArrowRight, ArrowUpRight, Copy, Check, ArrowUp } from "lucide-react";
+import { EDUCATION, LINKS, OPEN_TO } from "@/lib/content";
 import { useMode } from "@/lib/mode";
 import { Reveal, Section } from "./Section";
 
@@ -53,16 +53,28 @@ const CHANNELS = [
 export function Contact() {
   const [sent, setSent] = useState(false);
 
+  const [copyStatus, setCopyStatus] = useState("");
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(LINKS.email);
+      setCopyStatus("Copied");
+    } catch {
+      setCopyStatus("Select the address to copy it");
+    }
+    window.setTimeout(() => setCopyStatus(""), 3000);
+  };
+
   const onSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const d = new FormData(e.currentTarget);
     const name = String(d.get("name") || "");
     const company = String(d.get("company") || "");
     const message = String(d.get("message") || "");
+    const email = String(d.get("email") || "");
     const subject = encodeURIComponent(
       `Opportunity${company ? ` at ${company}` : ""} — from ${name}`,
     );
-    window.location.href = `mailto:${LINKS.email}?subject=${subject}&body=${encodeURIComponent(message)}`;
+    window.location.href = `mailto:${LINKS.email}?subject=${subject}&body=${encodeURIComponent(message + "\n\n" + name + "\n" + email)}`;
     setSent(true);
   };
 
@@ -81,12 +93,32 @@ export function Contact() {
           <p className="mt-6 max-w-xl text-[17px] leading-relaxed text-ink-soft">
             Roles, collaborations or a hard problem — I usually reply within a day or two.
           </p>
-          <a
-            href={`mailto:${LINKS.email}`}
-            className="link mt-8 inline-block text-[20px] font-medium text-ink sm:text-[26px]"
-          >
-            {LINKS.email}
-          </a>
+          <ul className="mt-6 flex flex-wrap gap-2">
+            {OPEN_TO.map((r) => (
+              <li key={r.full} className="tag">
+                {r.full}
+              </li>
+            ))}
+          </ul>
+          <div className="mt-7 flex flex-wrap items-center gap-2">
+            <a
+              href={`mailto:${LINKS.email}`}
+              className="email link inline-block text-[20px] font-medium text-ink sm:text-[26px]"
+            >
+              {LINKS.email}
+            </a>
+            <button
+              type="button"
+              className="icon-btn"
+              onClick={copyEmail}
+              aria-label="Copy email address"
+            >
+              {copyStatus === "Copied" ? <Check size={19} /> : <Copy size={19} />}
+            </button>
+            <span role="status" className="text-sm text-ink-soft">
+              {copyStatus}
+            </span>
+          </div>
         </Reveal>
 
         <div className="mt-14 grid grid-cols-1 gap-14 lg:grid-cols-12">
@@ -112,7 +144,7 @@ export function Contact() {
               </label>
               <div className="flex flex-wrap items-center gap-4 pt-2">
                 <button type="submit" className="btn btn-primary">
-                  Send message <ArrowRight className="h-4 w-4" />
+                  Open email draft <ArrowRight className="h-4 w-4" />
                 </button>
                 {sent && (
                   <span role="status" className="text-[13px] text-ok">
@@ -157,7 +189,10 @@ export function Footer() {
     <footer className="border-t border-rule">
       <div className="wrap flex flex-col gap-3 py-10 text-[13px] text-ink-faint md:flex-row md:items-center md:justify-between">
         <p>© {new Date().getFullYear()} Ritankar Jana</p>
-        <p className="flex items-center gap-2">Kolkata, India</p>
+        <p className="flex items-center gap-2">Kolkata, India · IST (UTC+5:30)</p>
+        <a className="flex items-center gap-2 hover:text-signal" href="#top">
+          Back to top <ArrowUp size={16} />
+        </a>
       </div>
     </footer>
   );

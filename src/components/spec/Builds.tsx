@@ -1,5 +1,5 @@
 import { Fragment, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m as motion } from "framer-motion";
 import { CASES, type FlowNode, type Stage } from "@/lib/content";
 
 /** Compact pipeline: wrapping chips joined by wires with a travelling packet. */
@@ -54,7 +54,7 @@ export function BuildRows({ ids }: { ids: string[] }) {
               type="button"
               aria-expanded={on}
               onClick={() => setOpen(on ? null : c.id)}
-              className="group grid w-full grid-cols-1 gap-3 py-6 text-left sm:grid-cols-[1fr_auto] sm:items-end sm:gap-8"
+              className="group grid w-full grid-cols-1 gap-3 py-6 text-left sm:grid-cols-[1fr_auto] sm:items-center sm:gap-6"
             >
               <span className="min-w-0">
                 <span className="flex flex-wrap items-center gap-2.5 text-[12.5px] text-ink-faint">
@@ -67,7 +67,7 @@ export function BuildRows({ ids }: { ids: string[] }) {
                   {c.title}
                   <span
                     aria-hidden
-                    className="ml-2 inline-block text-[16px] text-ink-faint transition-transform duration-300 group-hover:text-ink"
+                    className="ml-2 inline-block text-[19px] text-signal transition-transform duration-300 group-hover:text-ink"
                     style={{ transform: on ? "rotate(45deg)" : "none" }}
                   >
                     +
@@ -78,10 +78,10 @@ export function BuildRows({ ids }: { ids: string[] }) {
                 </span>
               </span>
               <span className="sm:text-right">
-                <span className="block text-[2rem] font-semibold leading-none tracking-[-0.05em] text-ink md:text-[2.4rem]">
+                <span className="block text-[2rem] font-semibold leading-none tracking-[-0.05em] text-signal md:text-[2.2rem]">
                   {c.metric}
                 </span>
-                <span className="mt-1.5 block max-w-[15rem] text-[12.5px] leading-snug text-ink-faint sm:ml-auto">
+                <span className="mt-1.5 block max-w-[13rem] text-[12.5px] leading-snug text-ink-faint sm:ml-auto">
                   {c.metricLabel}
                 </span>
               </span>
@@ -96,7 +96,8 @@ export function BuildRows({ ids }: { ids: string[] }) {
                   transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
                   className="overflow-hidden"
                 >
-                  <div className="sheet mb-6 space-y-6 p-5 md:p-7">
+                  <div className="sheet mb-6 space-y-5 p-5 md:p-7">
+                    <p className="text-[15px] leading-[1.7] text-ink">{c.problem}</p>
                     <p className="text-[15px] leading-[1.7] text-ink-soft">{c.approach}</p>
                     <ChipFlow flow={c.flow} loop={c.loop} />
                     <p className="flex flex-wrap gap-2">

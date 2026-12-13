@@ -1,10 +1,12 @@
 import { useEffect, useState, type ReactNode } from "react";
-import { motion } from "framer-motion";
-import { Reveal, Section } from "./Section";
+import { m as motion, useReducedMotion } from "framer-motion";
+import * as Accordion from "@radix-ui/react-accordion";
+import { Plus } from "lucide-react";
 
 /* ---- mini visuals ------------------------------------------------------- */
 
 function AgentGraph() {
+  const reduced = useReducedMotion();
   const nodes = [
     { x: 20, y: 60, l: "plan" },
     { x: 100, y: 22, l: "retrieve" },
@@ -39,7 +41,7 @@ function AgentGraph() {
             cy={n.y}
             r="5"
             fill={i === 3 ? "var(--ok)" : i === 4 ? "var(--signal)" : "var(--ink-soft)"}
-            animate={{ opacity: [0.35, 1, 0.35] }}
+            animate={reduced ? undefined : { opacity: [0.35, 1, 0.35] }}
             transition={{ duration: 2.5, repeat: Infinity, delay: i * 0.4 }}
           />
           <text
@@ -124,11 +126,13 @@ const STAGES = [
   { k: "Deliver", v: "build, hand over, measure" },
 ];
 function ClientJourney() {
+  const reduced = useReducedMotion();
   const [i, setI] = useState(0);
   useEffect(() => {
+    if (reduced) return;
     const t = setInterval(() => setI((v) => (v + 1) % STAGES.length), 1600);
     return () => clearInterval(t);
-  }, []);
+  }, [reduced]);
   const pct = (i / (STAGES.length - 1)) * 80;
   return (
     <div className="flex h-full flex-col justify-center gap-4" aria-hidden>
@@ -184,7 +188,7 @@ const CAPS: { no: string; title: string; body: string; tags: string[]; visual: R
   },
   {
     no: "03",
-    title: "Backend & distributed",
+    title: "Backend & distributed systems",
     body: "Async services, gRPC and message brokers, relational and vector stores, containerised on Azure and AWS, with latency budgets and observability.",
     tags: ["FastAPI", "gRPC", "RabbitMQ"],
     visual: <LatencyTrace />,
@@ -200,40 +204,42 @@ const CAPS: { no: string; title: string; body: string; tags: string[]; visual: R
 
 export function Capabilities() {
   return (
-    <Section
-      id="capabilities"
-      kicker="What I do"
-      title={
-        <>
-          Four things I'm <span className="serif text-signal">hired for.</span>
-        </>
-      }
-    >
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-        {CAPS.map((c, i) => (
-          <Reveal key={c.no} delay={(i % 2) * 0.08}>
-            <article className="sheet group flex h-full flex-col overflow-hidden p-6 transition-colors hover:border-rule-strong md:p-8">
-              <div className="flex items-baseline justify-between">
-                <span className="font-mono text-[12px] text-ink-faint">{c.no}</span>
-                <span className="hidden gap-1.5 sm:flex">
-                  {c.tags.map((t) => (
-                    <span key={t} className="tag !text-[11px]">
-                      {t}
-                    </span>
-                  ))}
-                </span>
-              </div>
-              <div className="my-6 h-32 rounded-xl border border-rule bg-paper/60 p-4">
-                {c.visual}
-              </div>
-              <h3 className="text-[1.6rem] font-semibold tracking-[-0.035em] text-ink">
+    <section id="capabilities" aria-labelledby="capabilities-title" className="scroll-mt-28">
+      <h3 id="capabilities-title" className="mono-label mb-4">
+        What I do
+      </h3>
+      <Accordion.Root
+        type="single"
+        collapsible
+        className="divide-y divide-rule border-y border-rule"
+      >
+        {CAPS.map((c) => (
+          <Accordion.Item key={c.no} value={c.no}>
+            <Accordion.Header>
+              <Accordion.Trigger className="group flex w-full items-center gap-4 py-4 text-left text-[17px] font-medium tracking-tight hover:text-signal data-[state=open]:text-signal">
+                <span className="font-mono text-xs text-ink-faint">{c.no}</span>
                 {c.title}
-              </h3>
-              <p className="mt-3 text-[15px] leading-[1.7] text-ink-soft">{c.body}</p>
-            </article>
-          </Reveal>
+                <Plus
+                  size={18}
+                  aria-hidden
+                  className="ml-auto shrink-0 transition-transform group-data-[state=open]:rotate-45"
+                />
+              </Accordion.Trigger>
+            </Accordion.Header>
+            <Accordion.Content className="pb-5">
+              <p className="text-[15px] leading-relaxed text-ink-soft">{c.body}</p>
+              <div className="my-4 h-32 rounded-xl border border-rule bg-sheet p-4">{c.visual}</div>
+              <div className="flex flex-wrap gap-1.5">
+                {c.tags.map((tag) => (
+                  <span key={tag} className="tag">
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            </Accordion.Content>
+          </Accordion.Item>
         ))}
-      </div>
-    </Section>
+      </Accordion.Root>
+    </section>
   );
 }

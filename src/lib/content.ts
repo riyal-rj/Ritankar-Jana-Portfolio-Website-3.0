@@ -44,9 +44,9 @@ export const CLIENTS = [
 /* ---------------------------------------------------------------- §1 Abstract */
 
 export const ABSTRACT = [
-  "Most AI demos break the moment they meet a regulator, a legacy system or a real user. My work is the part after the demo: making agentic systems precise enough, fast enough and auditable enough that banks and insurers put them into daily use.",
-  "I work end to end — scoping with domain and enterprise architects, designing and costing the system, building it, then making the business case to client leadership. I'm happiest where backend engineering meets applied AI: the contracts, queues and evals that turn a clever prototype into something a team relies on.",
-  "Off the clock: system design notes and low-level design problems in Java.",
+  "I build AI systems that banks and insurers can audit and use every day. I measure accuracy, response time and hours saved.",
+  "I work with architects to scope and cost each system, build the backend and explain the business case to client leaders.",
+  "Outside work, I write system design notes and practise low-level design in Java.",
 ];
 
 export const PRINCIPLES = [

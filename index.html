@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -9,7 +9,8 @@
       content="Ritankar Jana — backend and AI engineer at TCS building agents for Euroclear, ING Belgium and AG Insurance: SWIFT spec extraction at 97% precision, analyst effort from 3–4 days to under 30 minutes."
     />
     <meta name="author" content="Ritankar Jana" />
-    <meta name="theme-color" content="#09090a" />
+    <meta name="theme-color" content="#faf9f6" />
+    <link rel="icon" href="/mark.svg" type="image/svg+xml" />
     <meta property="og:title" content="Ritankar Jana — Backend & AI Engineer" />
     <meta
       property="og:description"
@@ -22,7 +23,8 @@
     <script>
       // Apply the saved theme before first paint to avoid a flash
       try {
-        if (localStorage.getItem("theme") === "light") document.documentElement.dataset.theme = "light";
+        if (localStorage.getItem("theme") === "dark")
+          document.documentElement.dataset.theme = "dark";
       } catch (e) {}
     </script>
   </head>
