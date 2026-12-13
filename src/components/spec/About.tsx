@@ -1,10 +1,12 @@
+import { ChevronDown } from "lucide-react";
 import { ABSTRACT, PRINCIPLES } from "@/lib/content";
 import { useMode } from "@/lib/mode";
+import { Capabilities } from "./Capabilities";
 import { Reveal, Section } from "./Section";
+import { Stack } from "./Stack";
 
 export function About() {
   const { mode } = useMode();
-  const paras = mode === "scan" ? ABSTRACT.slice(0, 1) : ABSTRACT;
 
   return (
     <Section
@@ -12,38 +14,41 @@ export function About() {
       kicker="About"
       title={
         <>
-          The part <span className="serif text-signal">after the demo.</span>
+          Beyond the <span className="serif text-signal">demo</span>
         </>
       }
     >
-      <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
-        <Reveal className="lg:col-span-7">
-          <div className="space-y-6 text-[17.5px] leading-[1.8] text-ink-soft">
-            {paras.map((p, i) => (
-              <p key={i} className={i === 0 ? "text-ink" : ""}>
+      <div className="grid gap-10 lg:grid-cols-2 lg:gap-16">
+        <Reveal>
+          <div className="space-y-4 text-[16.5px] leading-relaxed text-ink-soft">
+            {(mode === "scan" ? ABSTRACT.slice(0, 1) : ABSTRACT).map((p, i) => (
+              <p key={p} className={i === 0 ? "text-lg leading-relaxed text-ink" : ""}>
                 {p}
               </p>
             ))}
           </div>
+          <details className="group mt-4">
+            <summary className="flex w-fit cursor-pointer list-none items-center gap-2 py-2 text-sm font-medium text-signal [&::-webkit-details-marker]:hidden">
+              How I work
+              <ChevronDown
+                size={16}
+                className="transition-transform group-open:rotate-180"
+                aria-hidden
+              />
+            </summary>
+            <ol className="mt-2 divide-y divide-rule border-t border-rule">
+              {PRINCIPLES.map((p) => (
+                <li key={p.k} className="py-3">
+                  <h3 className="font-medium tracking-tight">{p.title}</h3>
+                  <p className="mt-1 text-sm leading-relaxed text-ink-soft">{p.body}</p>
+                </li>
+              ))}
+            </ol>
+          </details>
         </Reveal>
-
-        <Reveal delay={0.1} className="lg:col-span-5">
-          <p className="mono-label">How I work</p>
-          <ol className="mt-6 divide-y divide-rule border-y border-rule">
-            {PRINCIPLES.map((p, i) => (
-              <li key={p.k} className="py-5">
-                <p className="flex items-baseline gap-4">
-                  <span className="font-mono text-[12px] text-ink-faint">0{i + 1}</span>
-                  <span className="text-[17px] font-medium tracking-tight text-ink">{p.title}</span>
-                </p>
-                {mode === "full" && (
-                  <p className="mt-2 pl-9 text-[14.5px] leading-relaxed text-ink-soft">{p.body}</p>
-                )}
-              </li>
-            ))}
-          </ol>
-        </Reveal>
+        <Capabilities />
       </div>
+      <Stack />
     </Section>
   );
 }

@@ -1,67 +1,25 @@
 import { useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m as motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { ROLES, type Role } from "@/lib/content";
 import { useMode } from "@/lib/mode";
 import { BuildRows } from "./Builds";
-import { Reveal, Section } from "./Section";
+import { Section } from "./Section";
 
-const AXIS_START: [number, number] = [2025, 5];
-const now = new Date();
-const AXIS_END: [number, number] = [now.getFullYear(), now.getMonth() + 2];
-const m = ([y, mo]: [number, number]) => y * 12 + (mo - 1);
-const span = m(AXIS_END) - m(AXIS_START);
-const pos = (d: [number, number]) => ((m(d) - m(AXIS_START)) / span) * 100;
-const endOf = (r: Role): [number, number] => (r.end === "now" ? AXIS_END : r.end);
-
-/** A thin timeline of every role; spans come from content.ts. */
-function Timeline({ active, onPick }: { active: string; onPick: (id: string) => void }) {
-  const years = [];
-  for (let y = AXIS_START[0] + 1; y <= AXIS_END[0]; y++) years.push(y);
+function ReadingMode() {
+  const { mode, setMode } = useMode();
   return (
-    <div className="relative mb-12 hidden h-16 md:block" aria-hidden>
-      <div className="absolute inset-x-0 top-1/2 h-px bg-rule" />
-      {years.map((y) => (
-        <span
-          key={y}
-          className="absolute top-0 font-mono text-[11px] text-ink-faint"
-          style={{ left: `${pos([y, 1])}%` }}
-        >
-          {y}
-        </span>
+    <div className="read-mode" role="group" aria-label="Reading depth">
+      {(["scan", "full"] as const).map((m) => (
+        <button key={m} type="button" aria-pressed={m === mode} onClick={() => setMode(m)}>
+          {m === "scan" ? "30-sec read" : "Full detail"}
+        </button>
       ))}
-      {ROLES.map((r) => {
-        const left = pos(r.start);
-        const width = Math.max(1.5, pos(endOf(r)) - left);
-        const on = r.id === active;
-        return (
-          <button
-            key={r.id}
-            type="button"
-            tabIndex={-1}
-            onClick={() => onPick(r.id)}
-            className={`absolute top-1/2 h-1.5 -translate-y-1/2 rounded-full transition-all ${on ? "bg-signal" : "bg-ink-faint/40 hover:bg-ink-faint"}`}
-            style={{ left: `${left}%`, width: `${width}%` }}
-            title={`${r.orgShort} · ${r.when}`}
-          />
-        );
-      })}
-      {(() => {
-        const r = ROLES.find((x) => x.id === active) ?? ROLES[0];
-        return (
-          <span
-            className="absolute bottom-0 whitespace-nowrap text-[12px] text-ink-soft transition-all"
-            style={{ left: `${Math.min(pos(r.start), 80)}%` }}
-          >
-            {r.orgShort} · {r.when}
-          </span>
-        );
-      })()}
     </div>
   );
 }
 
-function RoleDetail({ r, compact = false }: { r: Role; compact?: boolean }) {
+function RoleDetail({ r }: { r: Role }) {
   const { mode } = useMode();
   const [all, setAll] = useState(false);
   const list =
@@ -69,39 +27,35 @@ function RoleDetail({ r, compact = false }: { r: Role; compact?: boolean }) {
 
   return (
     <div>
-      {compact ? (
-        <p className="text-[13px] text-ink-faint">{r.location}</p>
-      ) : (
-        <>
-          <p className="text-[13px] text-ink-faint">
-            {r.when} · {r.location}
-          </p>
-          <h3 className="mt-3 text-[1.7rem] font-semibold leading-tight tracking-[-0.03em] text-ink md:text-[2rem]">
-            {r.role}
-          </h3>
-          <p className="mt-2 text-[15px] text-ink-soft">
-            {r.orgUrl ? (
-              <a
-                href={r.orgUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="link text-ink"
-              >
-                {r.org}
-              </a>
-            ) : (
-              <span className="text-ink">{r.org}</span>
-            )}
-            <span className="text-ink-faint"> · {r.team}</span>
-          </p>
-        </>
-      )}
+      <p className="text-[13px] text-ink-faint">
+        {r.when} · {r.location}
+      </p>
+      <h3 className="mt-3 text-[1.7rem] font-semibold leading-tight tracking-[-0.03em] text-ink md:text-[2rem]">
+        {r.role}
+      </h3>
+      <p className="mt-2 text-[15px] text-ink-soft">
+        {r.orgUrl ? (
+          <a href={r.orgUrl} target="_blank" rel="noopener noreferrer" className="link text-ink">
+            {r.org}
+          </a>
+        ) : (
+          <span className="text-ink">{r.org}</span>
+        )}
+        <span className="text-ink-faint"> · {r.team}</span>
+      </p>
 
-      <p className="mt-6 max-w-2xl text-[16.5px] leading-[1.75] text-ink-soft">{r.summary}</p>
+      <div className="mt-4 flex flex-wrap gap-2">
+        {r.stack.map((tool) => (
+          <span key={tool} className="tag">
+            {tool}
+          </span>
+        ))}
+      </div>
+      <p className="mt-5 max-w-2xl text-base leading-relaxed text-ink-soft">{r.summary}</p>
 
       {r.caseIds && (
         <div className="mt-10">
-          <p className="mono-label">Builds &amp; designs</p>
+          <p className="mono-label">Client case studies</p>
           <div className="mt-4">
             <BuildRows ids={r.caseIds} />
           </div>
@@ -152,6 +106,19 @@ function RoleDetail({ r, compact = false }: { r: Role; compact?: boolean }) {
   );
 }
 
+function Brief() {
+  const { mode } = useMode();
+  if (mode !== "scan") return null;
+  return (
+    <p className="mb-8 rounded-xl bg-signal-soft p-6 leading-relaxed">
+      <strong>In 30 seconds.</strong> I build agents at TCS for time-intensive banking and insurance
+      work. My SWIFT agent extracts requirements with 97% precision. I led a three-person team on
+      BRD-to-BDD generation, cut COBOL drafting from 12–16 hours to minutes and design multi-agent
+      systems for bids. I'm open to AI, backend, SDE and FDE roles.
+    </p>
+  );
+}
+
 export function Experience() {
   const [active, setActive] = useState(ROLES[0].id);
   const current = ROLES.find((r) => r.id === active) ?? ROLES[0];
@@ -159,36 +126,35 @@ export function Experience() {
   return (
     <Section
       id="trace"
-      kicker="Experience"
+      kicker="Career"
       title={
         <>
-          Where I've <span className="serif text-signal">shipped.</span>
+          Work <span className="serif text-signal">experience</span>
         </>
       }
+      aside={<ReadingMode />}
     >
-      <Reveal>
-        <Timeline active={active} onPick={setActive} />
-      </Reveal>
-
+      <Brief />
       {/* Desktop: role switcher + detail */}
-      <div className="hidden gap-16 md:grid md:grid-cols-[240px_1fr]">
-        <div
-          role="tablist"
-          aria-label="Roles"
-          aria-orientation="vertical"
-          className="sticky top-24 self-start"
-        >
+      <div className="hidden gap-10 lg:grid lg:grid-cols-[280px_1fr] xl:gap-16">
+        <div role="group" aria-label="Roles" className="sticky top-24 self-start">
           {ROLES.map((r) => {
             const on = r.id === active;
             return (
               <button
                 key={r.id}
-                role="tab"
-                aria-selected={on}
+                aria-pressed={on}
                 type="button"
-                onClick={() => setActive(r.id)}
-                className={`flex w-full items-start gap-4 border-l py-4 pl-5 text-left transition-colors ${
-                  on ? "border-ink text-ink" : "border-rule text-ink-faint hover:text-ink-soft"
+                onClick={() => {
+                  setActive(r.id);
+                  const section = document.getElementById("trace");
+                  if (section && section.getBoundingClientRect().top < -80)
+                    section.scrollIntoView();
+                }}
+                className={`flex w-full items-start gap-4 border-l-2 py-5 pl-5 pr-3 text-left transition-colors ${
+                  on
+                    ? "border-signal text-ink bg-signal-soft"
+                    : "border-rule text-ink-faint hover:text-ink-soft"
                 }`}
               >
                 <img
@@ -207,7 +173,7 @@ export function Experience() {
             );
           })}
         </div>
-        <div role="tabpanel" className="min-w-0">
+        <div aria-live="polite" className="min-w-0">
           <AnimatePresence mode="wait">
             <motion.div
               key={current.id}
@@ -223,7 +189,7 @@ export function Experience() {
       </div>
 
       {/* Mobile: accordion, one role open at a time */}
-      <ul className="border-t border-rule md:hidden">
+      <ul className="border-t border-rule lg:hidden">
         {ROLES.map((r) => {
           const on = r.id === active;
           return (
@@ -231,8 +197,16 @@ export function Experience() {
               <button
                 type="button"
                 aria-expanded={on}
-                onClick={() => setActive(on ? "" : r.id)}
-                className="flex w-full items-center gap-4 py-5 text-left"
+                onClick={(event) => {
+                  const button = event.currentTarget;
+                  setActive(on ? "" : r.id);
+                  if (!on)
+                    window.setTimeout(() => {
+                      if (button.getBoundingClientRect().top < 80)
+                        button.scrollIntoView({ block: "start" });
+                    }, 450);
+                }}
+                className="flex w-full scroll-mt-20 items-center gap-4 py-5 text-left"
               >
                 <img
                   src={r.logo}
@@ -243,7 +217,7 @@ export function Experience() {
                   <span className="block text-[16px] font-medium tracking-tight text-ink">
                     {r.orgShort}
                   </span>
-                  <span className="block truncate text-[12.5px] text-ink-faint">
+                  <span className="block text-[12.5px] text-ink-faint">
                     {r.role.split(" — ")[1] ?? r.role} · {r.when}
                   </span>
                 </span>
@@ -263,7 +237,7 @@ export function Experience() {
                     transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
                     className="overflow-hidden pb-8"
                   >
-                    <RoleDetail r={r} compact />
+                    <RoleDetail r={r} />
                   </motion.div>
                 )}
               </AnimatePresence>

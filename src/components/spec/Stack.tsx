@@ -1,5 +1,5 @@
 import { STACK } from "@/lib/content";
-import { Reveal, Section } from "./Section";
+import { Reveal } from "./Section";
 
 const GROUP_TITLE: Record<string, string> = {
   "agentic-ai": "Agentic AI",
@@ -14,24 +14,19 @@ const GROUP_TITLE: Record<string, string> = {
 /** Compact keyword block: core tools in full ink, the rest softer. */
 export function Stack() {
   return (
-    <Section
-      id="stack"
-      kicker="Stack"
-      title={
-        <>
-          The <span className="serif text-signal">toolbox.</span>
-        </>
-      }
-    >
+    <section id="stack" aria-labelledby="stack-title" className="mt-12 scroll-mt-28">
       <Reveal>
+        <h3 id="stack-title" className="mono-label mb-4">
+          Tech stack
+        </h3>
         <dl className="divide-y divide-rule border-y border-rule">
           {STACK.map((g) => (
             <div
               key={g.group}
-              className="grid grid-cols-1 gap-2 py-5 md:grid-cols-[180px_1fr] md:gap-10"
+              className="grid grid-cols-1 gap-1 py-3 md:grid-cols-[145px_1fr] md:gap-6"
             >
-              <dt className="mono-label pt-0.5">{GROUP_TITLE[g.group]}</dt>
-              <dd className="text-[15.5px] leading-relaxed">
+              <dt className="text-[15px] font-medium">{GROUP_TITLE[g.group]}</dt>
+              <dd className="text-[15px] leading-relaxed">
                 {g.items.map((d, i) => (
                   <span key={d.name}>
                     <span
@@ -52,6 +47,6 @@ export function Stack() {
           any tool for where it was used.
         </p>
       </Reveal>
-    </Section>
+    </section>
   );
 }

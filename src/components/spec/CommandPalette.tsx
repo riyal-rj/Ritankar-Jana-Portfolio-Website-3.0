@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Command } from "cmdk";
 import { LINKS } from "@/lib/content";
 import { useMode, useTheme } from "@/lib/mode";
-import { NAV } from "./Masthead";
+import { NAV } from "@/lib/navigation";
 
 export function CommandPalette({
   open,
@@ -31,19 +31,18 @@ export function CommandPalette({
     fn();
     setOpen(false);
   };
-  const go = (href: string) =>
-    run(() => document.querySelector(href)?.scrollIntoView({ behavior: "smooth" }));
+  const go = (href: string) => run(() => document.querySelector(href)?.scrollIntoView());
   const ext = (url: string) => run(() => window.open(url, "_blank", "noopener,noreferrer"));
 
-  const copyEmail = () => {
-    navigator.clipboard?.writeText(LINKS.email).then(
-      () => {
-        setToast("Email copied to clipboard");
-        setTimeout(() => setToast(""), 2200);
-      },
-      () => {},
-    );
+  const copyEmail = async () => {
     setOpen(false);
+    try {
+      await navigator.clipboard.writeText(LINKS.email);
+      setToast("Email copied to clipboard");
+    } catch {
+      setToast(LINKS.email);
+    }
+    window.setTimeout(() => setToast(""), 3000);
   };
 
   const item =
@@ -55,7 +54,7 @@ export function CommandPalette({
     <>
       {open && (
         <div
-          className="fixed inset-0 z-[100] flex items-start justify-center bg-ink/40 px-4 pt-[14vh] backdrop-blur-sm"
+          className="fixed inset-0 z-[100] flex items-start justify-center bg-black/40 px-4 pt-[14vh] backdrop-blur-sm"
           onMouseDown={(e) => e.target === e.currentTarget && setOpen(false)}
         >
           <Command
@@ -70,7 +69,14 @@ export function CommandPalette({
                 placeholder="Jump to a section, copy email, open GitHub…"
                 className="h-12 w-full bg-transparent font-mono text-[13px] text-ink outline-none placeholder:text-ink-faint"
               />
-              <kbd className="tag">esc</kbd>
+              <button
+                type="button"
+                aria-label="Close search"
+                onClick={() => setOpen(false)}
+                className="tag"
+              >
+                esc
+              </button>
             </div>
             <Command.List className="max-h-[50vh] overflow-y-auto pb-2">
               <Command.Empty className="px-4 py-6 font-mono text-[12px] text-ink-faint">
@@ -78,13 +84,14 @@ export function CommandPalette({
               </Command.Empty>
               <Command.Group heading="Actions" className={group}>
                 <Command.Item className={item} onSelect={copyEmail}>
-                  Copy email address <span className="opacity-60">{LINKS.email}</span>
+                  Copy email address{" "}
+                  <span className="hidden opacity-60 sm:block">{LINKS.email}</span>
                 </Command.Item>
                 <Command.Item
                   className={item}
                   onSelect={() => run(() => setMode(mode === "scan" ? "full" : "scan"))}
                 >
-                  {mode === "scan" ? "Switch to full spec" : "Switch to 30-second scan"}
+                  {mode === "scan" ? "Switch to full detail" : "Switch to 30-second scan"}
                   <span className="opacity-60">mode</span>
                 </Command.Item>
                 <Command.Item className={item} onSelect={() => run(toggle)}>
@@ -126,7 +133,7 @@ export function CommandPalette({
           role="status"
           className="fixed bottom-6 left-1/2 z-[110] -translate-x-1/2 bg-ink px-4 py-2.5 font-mono text-[12px] text-paper"
         >
-          <span className="text-ok">✓</span> {toast}
+          {toast}
         </div>
       )}
     </>
